@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kush Company — Award-Winning OG, Grown in the San Fernando Valley</title>
+<meta name="description" content="Kush Company (Smoke Kush Co) — award-winning cultivators of top-shelf OG flower. Hand-trimmed, slow-cured and grown in the San Fernando Valley. KushCo OG · Sour Power OG · Iceberg Slim · Sour Sage OG." />
+<link rel="icon" href="assets/kush-favicon.png" />
+<link rel="apple-touch-icon" href="assets/kush-mark.png" />
+<meta name="theme-color" content="#f4f3ee" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Kush Company — Top-Shelf OG, Grown in the Valley" />
+<meta property="og:description" content="Award-winning cultivation out of the San Fernando Valley. Hand-trimmed, slow-cured, top-shelf OG flower." />
+<meta property="og:url" content="https://kush-company.vercel.app/" />
+<meta property="og:image" content="https://kush-company.vercel.app/assets/kush-logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Kush Company" />
+<meta name="twitter:description" content="Award-winning OG, grown slow in the San Fernando Valley." />
+<meta name="twitter:image" content="https://kush-company.vercel.app/assets/kush-logo.png" />
+<script>try{if(localStorage.getItem('kc-age-verified')==='yes')document.documentElement.classList.add('age-ok')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600;1,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   KUSH COMPANY — white-theme interactive brand site
+   Bold · industrial · monochrome · chevron-driven
+   ============================================================ */
+:root{
+  --paper:#f4f3ee;      /* warm off-white base   */
+  --paper-2:#eceae2;    /* subtle panel          */
+  --white:#ffffff;      /* raised cards          */
+  --ink:#0c0c0d;        /* near-black type       */
+  --ink-2:#26251f;      /* softened ink          */
+  --gray:#6f6d64;       /* muted text            */
+  --dim:#a6a49a;        /* faint text            */
+  --line:rgba(12,12,13,.14);
+  --line-2:rgba(12,12,13,.07);
+  --og:#1f7a45;         /* single restrained accent */
+  --og-soft:rgba(31,122,69,.12);
+  --display:'Archivo',-apple-system,BlinkMacSystemFont,sans-serif;
+  --mono:'Space Mono','SFMono-Regular',ui-monospace,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --ease-2:cubic-bezier(.65,.05,.36,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--display);
+  font-weight:400;
+  line-height:1.5;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+@media (min-width:901px){ body{cursor:none} }
+::selection{background:var(--ink);color:var(--paper)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:inherit;border:none;background:none}
+:focus-visible{outline:2px solid var(--og);outline-offset:3px;border-radius:2px}
+
+/* ---------- Paper grain ---------- */
+.grain{
+  position:fixed;inset:-50%;width:200%;height:200%;
+  pointer-events:none;z-index:9998;opacity:.045;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  animation:grain 8s steps(6) infinite;mix-blend-mode:multiply;
+}
+@keyframes grain{0%,100%{transform:translate(0,0)}10%{transform:translate(-4%,-3%)}
+  30%{transform:translate(2%,-6%)}50%{transform:translate(-3%,5%)}70%{transform:translate(5%,2%)}90%{transform:translate(-2%,5%)}}
+
+/* ---------- Custom cursor ---------- */
+.cursor,.cursor-dot{position:fixed;top:0;left:0;pointer-events:none;z-index:10000;
+  border-radius:50%;transform:translate(-50%,-50%)}
+.cursor{width:40px;height:40px;border:1.5px solid var(--ink);
+  transition:width .35s var(--ease),height .35s var(--ease),background .35s var(--ease),opacity .3s,border-radius .35s}
+.cursor-dot{width:5px;height:5px;background:var(--ink)}
+.cursor.grow{width:76px;height:76px;background:rgba(12,12,13,.06);border-color:var(--ink)}
+.cursor.hide{opacity:0}
+@media (max-width:900px){.cursor,.cursor-dot{display:none!important}}
+
+/* ============================================================
+   AGE GATE
+   ============================================================ */
+#ageGate{position:fixed;inset:0;z-index:10002;background:var(--paper);cursor:auto;
+  display:flex;align-items:center;justify-content:center;padding:26px;
+  transition:opacity .6s var(--ease),visibility .6s}
+#ageGate.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.age-ok #ageGate{display:none}
+.age-chevrons{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.05}
+.age-chevrons svg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(150vw,1200px)}
+.age-inner{position:relative;z-index:2;max-width:560px;text-align:center;
+  animation:ageIn 1s var(--ease) both}
+@keyframes ageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.age-logo{width:min(58vw,230px);margin:0 auto 40px}
+.age-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--gray);margin-bottom:22px;display:flex;align-items:center;justify-content:center;gap:12px}
+.age-eyebrow::before,.age-eyebrow::after{content:"";width:22px;height:1px;background:var(--line)}
+.age-inner h2{font-family:var(--display);font-weight:900;font-size:clamp(34px,6vw,58px);
+  line-height:.98;margin-bottom:18px;letter-spacing:-.03em;text-transform:uppercase}
+.age-inner h2 span{-webkit-text-stroke:1.4px var(--ink);color:transparent}
+.age-lead{color:var(--gray);font-size:15px;line-height:1.7;max-width:420px;margin:0 auto 36px}
+.age-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.age-btn{padding:17px 32px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;
+  text-transform:uppercase;font-weight:700;cursor:pointer;
+  border:1.5px solid var(--ink);background:transparent;color:var(--ink);
+  transition:background .4s var(--ease),color .4s var(--ease)}
+.age-btn.primary{background:var(--ink);color:var(--paper)}
+.age-btn.primary:hover{background:transparent;color:var(--ink)}
+.age-btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.age-fine{margin-top:34px;font-size:12.5px;color:var(--dim);line-height:1.7;max-width:440px;
+  margin-left:auto;margin-right:auto}
+.age-fine a{color:var(--gray);border-bottom:1px solid var(--line);cursor:pointer}
+.age-fine a:hover{color:var(--ink)}
+.age-deny{display:none}
+
+/* ============================================================
+   LOADER
+   ============================================================ */
+#loader{position:fixed;inset:0;z-index:10001;background:var(--paper);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:26px;
+  transition:opacity .9s var(--ease),visibility .9s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .lchev{display:flex;gap:6px}
+#loader .lchev svg{width:34px;height:44px}
+#loader .lchev path{fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:square;
+  stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;
+  animation:draw 1s var(--ease) forwards}
+#loader .lchev svg:nth-child(2) path{animation-delay:.13s}
+#loader .lchev svg:nth-child(3) path{animation-delay:.26s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.load-word{font-family:var(--mono);font-size:11px;letter-spacing:.5em;text-transform:uppercase;
+  color:var(--gray);opacity:0;animation:fadeIn .8s .5s var(--ease) forwards}
+@keyframes fadeIn{to{opacity:1}}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+nav{position:fixed;top:0;left:0;width:100%;z-index:900;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px clamp(18px,5vw,54px);
+  transition:background .5s var(--ease),padding .5s var(--ease),border-color .5s,box-shadow .5s;
+  border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(244,243,238,.82);backdrop-filter:blur(16px) saturate(1.2);
+  padding-top:13px;padding-bottom:13px;border-bottom:1px solid var(--line-2);
+  box-shadow:0 1px 30px rgba(12,12,13,.05)}
+.nav-mark{display:flex;align-items:center;gap:11px}
+.nav-mark img{height:26px;width:auto}
+.nav-mark b{font-family:var(--display);font-weight:900;font-size:16px;letter-spacing:-.02em;
+  text-transform:uppercase;line-height:.9}
+.nav-mark .stack{display:flex;flex-direction:column;line-height:.82}
+.nav-mark .stack span:last-child{font-weight:600;font-size:9px;letter-spacing:.28em;color:var(--gray)}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-links a{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-2);position:relative;padding:5px 0}
+.nav-links a:not(.nav-cta)::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1.5px;
+  background:var(--ink);transition:width .4s var(--ease)}
+.nav-links a:not(.nav-cta):hover::after{width:100%}
+.nav-cta{border:1.5px solid var(--ink);padding:11px 20px !important;
+  transition:background .4s var(--ease),color .4s var(--ease);font-weight:700}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.nav-burger{display:none;flex-direction:column;gap:5px;padding:8px;cursor:pointer}
+.nav-burger span{width:24px;height:2px;background:var(--ink);transition:transform .4s var(--ease),opacity .3s}
+@media (max-width:820px){
+  .nav-links{position:fixed;inset:0;flex-direction:column;justify-content:center;gap:30px;
+    background:var(--paper);transform:translateX(100%);transition:transform .6s var(--ease);
+    z-index:895}
+  .nav-links.open{transform:none}
+  .nav-links a{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:-.02em;text-transform:uppercase}
+  .nav-links a::after{display:none}
+  .nav-cta{border-width:2px;padding:16px 34px !important}
+  .nav-burger{display:flex;position:relative;z-index:901}
+  nav.menu-open .nav-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  nav.menu-open .nav-burger span:nth-child(2){opacity:0}
+  nav.menu-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;
+  padding:120px clamp(18px,5vw,54px) 90px}
+.hero-field{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.hero-field .big-chev{position:absolute;top:50%;right:-6%;transform:translateY(-50%);
+  width:min(72vw,900px);opacity:.045}
+.hero-field .big-chev path{fill:var(--ink)}
+.spotlight{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(420px 420px at var(--mx,70%) var(--my,40%),rgba(31,122,69,.10),transparent 68%);
+  transition:background .18s linear}
+.hero-grid{position:relative;z-index:3;max-width:1280px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1.55fr .9fr;gap:clamp(28px,4vw,64px);align-items:center}
+.hero-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--gray);display:flex;align-items:center;gap:12px;margin-bottom:30px;overflow:hidden}
+.hero-eyebrow .in{display:inline-block;transform:translateY(120%);animation:rise 1s 1.5s var(--ease) forwards}
+.hero-eyebrow svg{width:34px;height:14px;flex:none}
+.hero-eyebrow svg path{fill:var(--og)}
+h1.hero-title{font-family:var(--display);font-weight:900;text-transform:uppercase;
+  font-size:clamp(46px,9.2vw,138px);line-height:.86;letter-spacing:-.045em}
+h1.hero-title .ln{display:block;overflow:hidden}
+h1.hero-title .ln>span{display:block;transform:translateY(105%);
+  animation:rise 1.15s var(--ease) forwards}
+h1.hero-title .ln:nth-child(1)>span{animation-delay:1.55s}
+h1.hero-title .ln:nth-child(2)>span{animation-delay:1.68s}
+h1.hero-title .ln:nth-child(3)>span{animation-delay:1.81s}
+h1.hero-title .outline{-webkit-text-stroke:2px var(--ink);color:transparent;
+  transition:color .5s var(--ease)}
+h1.hero-title:hover .outline{color:var(--ink)}
+h1.hero-title .og{color:var(--og);-webkit-text-stroke:0}
+@keyframes rise{to{transform:translateY(0)}}
+.hero-sub{max-width:460px;margin:34px 0 0;font-size:clamp(15px,1.5vw,17px);line-height:1.7;
+  color:var(--ink-2);opacity:0;animation:fadeUp 1s 2.1s var(--ease) forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px;
+  opacity:0;animation:fadeUp 1s 2.3s var(--ease) forwards}
+.btn{position:relative;overflow:hidden;font-family:var(--mono);font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;font-weight:700;padding:18px 30px;border:1.5px solid var(--ink);
+  color:var(--paper);background:var(--ink);cursor:inherit;display:inline-flex;align-items:center;gap:12px;
+  transition:color .45s var(--ease)}
+.btn span{position:relative;z-index:2;display:inline-flex;align-items:center;gap:12px}
+.btn::before{content:"";position:absolute;inset:0;background:var(--paper);z-index:1;
+  transform:translateY(101%);transition:transform .5s var(--ease)}
+.btn:hover{color:var(--ink)}
+.btn:hover::before{transform:translateY(0)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost::before{background:var(--ink)}
+.btn.ghost:hover{color:var(--paper)}
+.btn svg{width:15px;height:15px}
+.btn svg path{stroke:currentColor;fill:none;stroke-width:2}
+/* rotating badge */
+.hero-badge{justify-self:end;position:relative;width:min(38vw,270px);aspect-ratio:1;
+  display:grid;place-items:center;opacity:0;animation:fadeUp 1.2s 2s var(--ease) forwards}
+.hero-badge .ring-text{position:absolute;inset:0;animation:spin 26s linear infinite}
+.hero-badge .ring-text text{font-family:var(--mono);font-size:8.2px;letter-spacing:.32em;
+  text-transform:uppercase;fill:var(--gray)}
+.hero-badge .core{width:52%;aspect-ratio:1;border:1.5px solid var(--ink);border-radius:50%;
+  display:grid;place-items:center;background:var(--white)}
+.hero-badge .core img{width:64%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:4;
+  display:flex;flex-direction:column;align-items:center;gap:9px;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gray);
+  opacity:0;animation:fadeUp 1s 2.6s var(--ease) forwards}
+.scroll-cue .chev-down{width:14px;height:9px;animation:bob 1.8s var(--ease) infinite}
+.scroll-cue .chev-down path{stroke:var(--ink);fill:none;stroke-width:2}
+@keyframes bob{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(4px);opacity:1}}
+@media (max-width:820px){
+  .hero-grid{grid-template-columns:1fr;gap:38px}
+  .hero-badge{display:none}
+  .hero{padding-top:104px}
+}
+
+/* ============================================================
+   MARQUEE
+   ============================================================ */
+.marquee{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  padding:18px 0;overflow:hidden;white-space:nowrap;background:var(--ink)}
+.marquee-track{display:inline-flex;animation:scroll 32s linear infinite;will-change:transform}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee span{font-family:var(--display);font-weight:800;font-style:italic;
+  font-size:clamp(18px,2.6vw,30px);text-transform:uppercase;letter-spacing:-.01em;
+  color:var(--paper);padding:0 26px;display:inline-flex;align-items:center;gap:52px}
+.marquee span::before{content:"";width:22px;height:12px;flex:none;
+  background:var(--paper);
+  -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 12'><path d='M8 0 L0 6 L8 12 M15 0 L7 6 L15 12' fill='none' stroke='black' stroke-width='2.5'/></svg>") center/contain no-repeat;
+          mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 12'><path d='M8 0 L0 6 L8 12 M15 0 L7 6 L15 12' fill='none' stroke='black' stroke-width='2.5'/></svg>") center/contain no-repeat}
+.marquee .hollow{color:transparent;-webkit-text-stroke:1px var(--paper)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ============================================================
+   SECTION SHELL
+   ============================================================ */
+section{position:relative}
+.wrap{max-width:1280px;margin:0 auto;padding:clamp(80px,12vw,160px) clamp(18px,5vw,54px)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;
+  flex-wrap:wrap;margin-bottom:64px}
+.sec-index{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--gray);
+  text-transform:uppercase;display:flex;align-items:center;gap:13px}
+.sec-index::before{content:"";width:30px;height:2px;background:var(--ink)}
+.sec-title{font-family:var(--display);font-weight:900;font-size:clamp(34px,6vw,74px);
+  line-height:.94;letter-spacing:-.035em;text-transform:uppercase;max-width:16ch}
+.sec-title .outline{-webkit-text-stroke:1.6px var(--ink);color:transparent}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+[data-delay="1"]{transition-delay:.08s}[data-delay="2"]{transition-delay:.16s}
+[data-delay="3"]{transition-delay:.24s}[data-delay="4"]{transition-delay:.32s}
+
+/* ---------- Story / manifesto ---------- */
+.story{border-top:1px solid var(--line-2)}
+.manifesto{font-family:var(--display);font-weight:800;text-transform:uppercase;
+  font-size:clamp(26px,4.6vw,58px);line-height:1.14;letter-spacing:-.03em;max-width:20ch}
+.manifesto .w{display:inline-block;color:var(--dim);transition:color .5s var(--ease)}
+.manifesto .w.lit{color:var(--ink)}
+.manifesto .og{color:var(--og)!important}
+.story-foot{margin-top:56px;display:flex;gap:56px;flex-wrap:wrap;padding-top:32px;
+  border-top:1px solid var(--line-2);color:var(--gray);font-size:14.5px;line-height:1.75;max-width:720px}
+.story-foot p{flex:1;min-width:230px}
+.story-foot b{color:var(--ink);font-weight:700}
+
+/* ---------- Process pillars ---------- */
+.process{background:var(--ink);color:var(--paper)}
+.process .sec-title,.process .manifesto{color:var(--paper)}
+.process .sec-index{color:var(--dim)}
+.process .sec-index::before{background:var(--paper)}
+.process .sec-title .outline{-webkit-text-stroke-color:var(--paper)}
+.proc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  border-top:1px solid rgba(244,243,238,.16)}
+.proc{padding:44px 26px 40px;border-right:1px solid rgba(244,243,238,.14);
+  position:relative;overflow:hidden;transition:background .5s var(--ease)}
+.proc:last-child{border-right:none}
+.proc:hover{background:rgba(244,243,238,.04)}
+.proc-num{font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.1em}
+.proc-icon{margin:26px 0 28px;height:60px}
+.proc-icon svg{width:56px;height:56px;overflow:visible}
+.proc-icon svg *{fill:none;stroke:var(--paper);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.proc h3{font-family:var(--display);font-weight:800;font-size:22px;text-transform:uppercase;
+  letter-spacing:-.01em;margin-bottom:12px}
+.proc p{color:var(--dim);font-size:14px;line-height:1.7}
+.proc .bar{position:absolute;left:26px;bottom:26px;height:2px;width:0;background:var(--og);
+  transition:width .6s var(--ease)}
+.proc:hover .bar{width:calc(100% - 52px)}
+@media (max-width:900px){.proc-grid{grid-template-columns:repeat(2,1fr)}
+  .proc:nth-child(2){border-right:none}
+  .proc:nth-child(-n+2){border-bottom:1px solid rgba(244,243,238,.14)}}
+@media (max-width:520px){.proc-grid{grid-template-columns:1fr}
+  .proc{border-right:none;border-bottom:1px solid rgba(244,243,238,.14)}}
+
+/* ============================================================
+   3D SCROLLING COLLECTION
+   ============================================================ */
+.collection{border-top:1px solid var(--line-2);overflow:hidden}
+.collection .wrap{padding-bottom:clamp(50px,7vw,90px)}
+.coll-hint{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gray);display:flex;align-items:center;gap:10px}
+.coll-hint svg{width:30px;height:10px}
+.coll-hint svg path{stroke:var(--gray);fill:none;stroke-width:2}
+.gallery-viewport{position:relative;padding:20px 0 40px}
+.gallery{display:flex;gap:clamp(18px,2.4vw,34px);overflow-x:auto;overflow-y:hidden;
+  padding:40px clamp(18px,5vw,54px);scroll-snap-type:x mandatory;
+  perspective:1600px;perspective-origin:center;user-select:none;-webkit-user-select:none;
+  -ms-overflow-style:none;scrollbar-width:none;touch-action:pan-x pan-y}
+.gallery::-webkit-scrollbar{display:none}
+.strain{scroll-snap-align:center;flex:0 0 auto;width:min(78vw,380px);
+  transform-style:preserve-3d;will-change:transform;
+  transition:transform .1s linear}
+.strain-card{position:relative;background:var(--white);border:1.5px solid var(--ink);
+  padding:26px 26px 24px;height:100%;display:flex;flex-direction:column;
+  box-shadow:14px 16px 0 rgba(12,12,13,.9);
+  transition:box-shadow .5s var(--ease)}
+.strain-card::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(120deg,rgba(255,255,255,.5),transparent 40%);opacity:0;
+  transition:opacity .5s var(--ease);mix-blend-mode:overlay}
+.strain-top{display:flex;justify-content:space-between;align-items:flex-start;
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+.strain-tag{border:1px solid var(--line);padding:5px 10px}
+.strain-tag.sig{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.strain-tag.reserve{background:var(--og);color:var(--paper);border-color:var(--og)}
+.strain-art{aspect-ratio:1/.92;margin:14px 0 6px;position:relative;
+  display:grid;place-items:center;background:
+    linear-gradient(var(--paper-2),var(--paper));
+  border:1px solid var(--line-2);overflow:hidden}
+.strain-art svg{width:78%;height:78%;overflow:visible}
+.strain-art .ghost{position:absolute;inset:0;display:grid;place-items:center;opacity:.05}
+.strain-art .ghost img{width:66%}
+.strain-name{font-family:var(--display);font-weight:900;text-transform:uppercase;
+  font-size:clamp(26px,3.4vw,34px);line-height:.92;letter-spacing:-.03em;margin:16px 0 6px}
+.strain-type{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-2);display:flex;align-items:center;gap:9px}
+.strain-type .dot{width:8px;height:8px;border-radius:50%;background:var(--og)}
+.strain-type .dot.indica{background:#5b3fa0}
+.strain-type .dot.hybrid{background:var(--og)}
+.strain-type .dot.sativa{background:#c47b1a}
+.strain-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+  margin-top:20px;padding-top:18px;border-top:1px solid var(--line-2)}
+.strain-meta .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.strain-meta .v{font-family:var(--display);font-weight:800;font-size:19px;line-height:1.1;margin-top:3px}
+.strain-nose{margin-top:16px;font-size:13px;color:var(--gray);line-height:1.55}
+.strain-nose b{color:var(--ink);font-weight:700}
+/* progress + controls */
+.gallery-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;
+  max-width:1280px;margin:0 auto;padding:0 clamp(18px,5vw,54px);flex-wrap:wrap}
+.gal-progress{flex:1;min-width:160px;height:2px;background:var(--line);position:relative}
+.gal-progress i{position:absolute;top:0;left:0;height:100%;width:20%;background:var(--ink);
+  transition:left .15s linear,width .15s linear}
+.gal-ctrl{display:flex;gap:10px}
+.gal-btn{width:52px;height:52px;border:1.5px solid var(--ink);display:grid;place-items:center;
+  cursor:pointer;background:var(--paper);transition:background .35s var(--ease),color .35s var(--ease)}
+.gal-btn:hover{background:var(--ink)}
+.gal-btn svg{width:18px;height:18px}
+.gal-btn svg path{stroke:var(--ink);fill:none;stroke-width:2;transition:stroke .35s}
+.gal-btn:hover svg path{stroke:var(--paper)}
+.gal-count{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--gray);min-width:56px;text-align:center}
+
+/* ============================================================
+   STATS
+   ============================================================ */
+.stats{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);max-width:1280px;margin:0 auto}
+.stat{padding:clamp(44px,6vw,80px) 26px;text-align:center;border-right:1px solid var(--line-2)}
+.stat:last-child{border-right:none}
+.stat .num{font-family:var(--display);font-weight:900;font-size:clamp(42px,7vw,82px);
+  line-height:.9;letter-spacing:-.04em}
+.stat .num .suf{color:var(--og)}
+.stat .lab{margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gray)}
+@media (max-width:720px){.stat-grid{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:none}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line-2)}}
+
+/* ============================================================
+   DELIVERY / FIND
+   ============================================================ */
+.find{border-top:1px solid var(--line-2)}
+.find-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,60px);align-items:center}
+.find-copy h2{font-family:var(--display);font-weight:900;text-transform:uppercase;
+  font-size:clamp(34px,5.4vw,66px);line-height:.92;letter-spacing:-.035em;margin-bottom:22px}
+.find-copy h2 .og{color:var(--og)}
+.find-copy p{color:var(--gray);font-size:15.5px;line-height:1.75;max-width:44ch;margin-bottom:30px}
+.find-list{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.find-list .row{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:20px 4px;border-bottom:1px solid var(--line);cursor:inherit;
+  transition:padding-left .4s var(--ease)}
+.find-list .row:hover{padding-left:16px}
+.find-list .row .name{font-family:var(--display);font-weight:800;font-size:18px;text-transform:uppercase}
+.find-list .row .meta{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--gray);text-transform:uppercase}
+.find-list .row .arrow{width:22px;height:22px;opacity:.3;transition:opacity .4s,transform .4s var(--ease)}
+.find-list .row:hover .arrow{opacity:1;transform:translateX(4px)}
+.find-list .row .arrow path{stroke:var(--ink);fill:none;stroke-width:2}
+/* map card */
+.find-map{position:relative;aspect-ratio:1/1.05;border:1.5px solid var(--ink);background:var(--white);
+  overflow:hidden;box-shadow:14px 16px 0 rgba(12,12,13,.9)}
+.find-map svg{width:100%;height:100%}
+.find-map .pin{fill:var(--og)}
+.find-map .region{fill:none;stroke:var(--ink);stroke-width:1.4}
+.find-map .glow{transform-origin:center;animation:ping 2.6s var(--ease) infinite}
+@keyframes ping{0%{r:6;opacity:.7}70%,100%{r:34;opacity:0}}
+.find-map .label{position:absolute;left:20px;bottom:18px;font-family:var(--mono);font-size:11px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+.find-map .label b{display:block;font-family:var(--display);font-weight:900;font-size:26px;color:var(--ink);
+  letter-spacing:-.02em;margin-top:4px}
+@media (max-width:820px){.find-grid{grid-template-columns:1fr;gap:40px}
+  .find-map{order:-1;max-width:420px}}
+
+/* ============================================================
+   CTA / NEWSLETTER
+   ============================================================ */
+.cta{position:relative;overflow:hidden;background:var(--ink);color:var(--paper)}
+.cta .big-chev{position:absolute;top:50%;left:-4%;transform:translateY(-50%);width:min(60vw,700px);opacity:.06}
+.cta .big-chev path{fill:var(--paper)}
+.cta .wrap{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center}
+.cta h2{font-family:var(--display);font-weight:900;text-transform:uppercase;
+  font-size:clamp(40px,8vw,116px);line-height:.86;letter-spacing:-.045em}
+.cta h2 .outline{-webkit-text-stroke:2px var(--paper);color:transparent}
+.cta p{color:var(--dim);max-width:440px;margin:26px auto 40px;font-size:15.5px;line-height:1.7}
+.cta-form{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:100%;max-width:520px}
+.cta-form input{flex:1;min-width:220px;background:transparent;border:1.5px solid rgba(244,243,238,.3);
+  color:var(--paper);padding:18px 22px;font-family:var(--mono);font-size:13px;letter-spacing:.04em;
+  transition:border-color .4s}
+.cta-form input:focus{outline:none;border-color:var(--paper)}
+.cta-form input::placeholder{color:var(--dim)}
+.cta .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.cta .btn::before{background:var(--og)}
+.cta .btn:hover{color:var(--paper)}
+.cta-note{margin-top:22px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dim)}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{border-top:2px solid var(--ink);background:var(--paper)}
+.foot-wrap{max-width:1280px;margin:0 auto;padding:70px clamp(18px,5vw,54px) 34px}
+.foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;
+  padding-bottom:48px;border-bottom:1px solid var(--line-2)}
+.foot-brand img{height:44px;width:auto;margin-bottom:22px}
+.foot-brand p{color:var(--gray);font-size:14px;line-height:1.7;max-width:260px}
+.foot-col h5{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--dim);margin-bottom:18px}
+.foot-col a{display:block;color:var(--ink-2);font-size:14.5px;margin-bottom:12px;
+  transition:color .3s,padding-left .3s var(--ease)}
+.foot-col a:hover{color:var(--ink);padding-left:7px}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;
+  padding-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--dim)}
+.foot-bottom .disc{max-width:560px;line-height:1.7}
+@media (max-width:820px){.foot-top{grid-template-columns:1fr 1fr}
+  .foot-brand{grid-column:1/-1}}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;transition-duration:.12s!important}
+  .marquee-track{animation:none}
+  body{cursor:auto!important}
+  .cursor,.cursor-dot{display:none!important}
+  .strain{transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== AGE GATE ===================== -->
+<div id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+  <div class="age-chevrons" aria-hidden="true">
+    <svg viewBox="0 0 1200 400"><g fill="none" stroke="#0c0c0d" stroke-width="30">
+      <path d="M280 40 L120 200 L280 360 M520 40 L360 200 L520 360 M760 40 L600 200 L760 360"/>
+    </g></svg>
+  </div>
+  <div class="age-inner">
+    <div class="age-ask">
+      <img class="age-logo" src="assets/kush-logo.png" alt="Kush Company" />
+      <div class="age-eyebrow">Adults Only · 21+</div>
+      <h2 id="ageTitle">Are you <span>21+</span>?</h2>
+      <p class="age-lead">You must be 21 or older — or the legal age for cannabis where you live — to enter Kush Company.</p>
+      <div class="age-actions">
+        <button class="age-btn primary" id="ageYes" type="button">Yes, I'm 21+</button>
+        <button class="age-btn ghost" id="ageNo" type="button">I'm under 21</button>
+      </div>
+      <p class="age-fine">By entering you agree to our <a href="terms.html">Terms of Use</a> and acknowledge our <a href="legal.html">Privacy&nbsp;&amp;&nbsp;Legal</a> and <a href="cookies.html">Cookies</a> policies.</p>
+    </div>
+    <div class="age-deny">
+      <h2>Come back later.</h2>
+      <p class="age-lead">Sorry — you must be of legal age to enter this site. Please close this window.</p>
+      <div class="age-actions"><button class="age-btn ghost" id="ageBack" type="button">Go back</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+<!-- ===================== LOADER ===================== -->
+<div id="loader" aria-hidden="true">
+  <div class="lchev">
+    <svg viewBox="0 0 34 44"><path d="M28 4 L8 22 L28 40" pathLength="1"/></svg>
+    <svg viewBox="0 0 34 44"><path d="M28 4 L8 22 L28 40" pathLength="1"/></svg>
+    <svg viewBox="0 0 34 44"><path d="M28 4 L8 22 L28 40" pathLength="1"/></svg>
+  </div>
+  <div class="load-word">Kush Company</div>
+</div>
+
+<!-- ===================== NAV ===================== -->
+<nav id="nav">
+  <a href="#top" class="nav-mark" data-cursor aria-label="Kush Company home">
+    <img src="assets/kush-mark.png" alt="" />
+    <span class="stack"><b>Kush</b><span>Company</span></span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#story" data-cursor>Story</a>
+    <a href="#process" data-cursor>Process</a>
+    <a href="#collection" data-cursor>The Flower</a>
+    <a href="#find" data-cursor>Find Us</a>
+    <a href="#drop" class="nav-cta" data-cursor>The Drop</a>
+  </div>
+  <button class="nav-burger" id="burger" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero" id="top">
+  <div class="hero-field" aria-hidden="true">
+    <svg class="big-chev" viewBox="0 0 600 500"><path d="M300 40 L80 250 L300 460 L360 460 L140 250 L360 40 Z M470 40 L250 250 L470 460 L530 460 L310 250 L530 40 Z"/></svg>
+  </div>
+  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+  <div class="hero-grid">
+    <div class="hero-main">
+      <div class="hero-eyebrow">
+        <svg viewBox="0 0 34 14" aria-hidden="true"><path d="M12 1 L2 7 L12 13 M22 1 L12 7 L22 13 M32 1 L22 7 L32 13"/></svg>
+        <span class="in">San Fernando Valley · California</span>
+      </div>
+      <h1 class="hero-title" data-cursor>
+        <span class="ln"><span>Award-</span></span>
+        <span class="ln"><span>Winning <span class="og">OG</span>,</span></span>
+        <span class="ln"><span>Grown <span class="outline">Slow.</span></span></span>
+      </h1>
+      <p class="hero-sub">Kush Company is an award-winning cultivation house out of the SFV — top-shelf indica-dominant OGs, hand-trimmed and slow-cured, then delivered across Los Angeles County.</p>
+      <div class="hero-actions">
+        <a href="#collection" class="btn" data-cursor><span>See the Flower <svg viewBox="0 0 16 16"><path d="M3 8 h10 M8 3 l5 5 l-5 5"/></svg></span></a>
+        <a href="#find" class="btn ghost" data-cursor><span>Find / Delivery</span></a>
+      </div>
+    </div>
+    <div class="hero-badge" aria-hidden="true">
+      <svg class="ring-text" viewBox="0 0 200 200">
+        <defs><path id="circlePath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+        <text><textPath href="#circlePath" startOffset="0%">TOP SHELF · HAND-TRIMMED · AWARD-WINNING · SAN FERNANDO VALLEY · </textPath></text>
+      </svg>
+      <div class="core"><img src="assets/kush-mark.png" alt="" /></div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">
+    <span>Scroll</span>
+    <svg class="chev-down" viewBox="0 0 14 9"><path d="M1 1 L7 7 L13 1"/></svg>
+  </div>
+</header>
+
+<!-- ===================== MARQUEE ===================== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee">
+    <span>Top&nbsp;Shelf<span class="hollow">Hand-Trimmed</span>Slow-Cured<span class="hollow">Award-Winning</span>OG&nbsp;Specialists</span>
+    <span>Top&nbsp;Shelf<span class="hollow">Hand-Trimmed</span>Slow-Cured<span class="hollow">Award-Winning</span>OG&nbsp;Specialists</span>
+  </div>
+</div>
+
+<!-- ===================== STORY ===================== -->
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-index">01 — The Story</span>
+    </div>
+    <p class="manifesto" id="manifesto">Great flower isn't manufactured — it's <span class="og">earned</span>, one slow cure and one hand-trimmed nug at a time, in the heart of the Valley.</p>
+    <div class="story-foot reveal">
+      <p>Kush Company came up out of the <b>San Fernando Valley</b>, chasing one thing: the loud, gassy, unmistakable character of a true OG. No shortcuts, no rushed cures, no machine-trimmed corners.</p>
+      <p>Every run is grown small, cut by hand and cured on its own clock. What earns a spot on the shelf earns it the hard way — which is exactly why it keeps winning.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROCESS ===================== -->
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-index">02 — The Craft</span>
+      <h2 class="sec-title">Four steps, <span class="outline">zero</span> shortcuts</h2>
+    </div>
+    <div class="proc-grid">
+      <div class="proc" data-cursor>
+        <div class="proc-num">01</div>
+        <div class="proc-icon"><svg viewBox="0 0 56 56"><path d="M28 50 V22"/><path d="M28 30 C18 30 11 24 11 13 C22 13 28 20 28 30 Z"/><path d="M28 26 C38 26 45 20 45 9 C34 9 28 16 28 26 Z"/></svg></div>
+        <h3>Cultivate</h3>
+        <p>Small-batch OG genetics, dialed rooms and a hand-tended canopy. We grow for character, not for yield.</p>
+        <span class="bar"></span>
+      </div>
+      <div class="proc" data-cursor>
+        <div class="proc-num">02</div>
+        <div class="proc-icon"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="18"/><path d="M28 10 V28 L40 34"/></svg></div>
+        <h3>Slow-Cure</h3>
+        <p>Weeks in the jar, burped on schedule. Patience is what turns good flower into top-shelf gas.</p>
+        <span class="bar"></span>
+      </div>
+      <div class="proc" data-cursor>
+        <div class="proc-num">03</div>
+        <div class="proc-icon"><svg viewBox="0 0 56 56"><path d="M14 42 L34 12"/><path d="M14 42 L22 44 L24 36 Z"/><path d="M30 18 L42 30"/><circle cx="41" cy="15" r="4"/></svg></div>
+        <h3>Hand-Trim</h3>
+        <p>Every bud is cut by hand — no machines. It protects the trichomes and keeps the structure intact.</p>
+        <span class="bar"></span>
+      </div>
+      <div class="proc" data-cursor>
+        <div class="proc-num">04</div>
+        <div class="proc-icon"><svg viewBox="0 0 56 56"><path d="M6 34 h30 V16 h10 l6 10 v8 h-6"/><circle cx="16" cy="42" r="5"/><circle cx="42" cy="42" r="5"/></svg></div>
+        <h3>Deliver</h3>
+        <p>Packed fresh and delivered across Los Angeles County — plus stocked at partner shops valley-wide.</p>
+        <span class="bar"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COLLECTION (3D SCROLL) ===================== -->
+<section class="collection" id="collection">
+  <div class="wrap" style="padding-bottom:0">
+    <div class="sec-head reveal">
+      <span class="sec-index">03 — The Flower</span>
+      <h2 class="sec-title">The <span class="outline">OG</span> lineup</h2>
+    </div>
+    <div class="coll-hint reveal" data-delay="1">
+      <svg viewBox="0 0 30 10" aria-hidden="true"><path d="M2 5 h26 M23 1 l5 4 l-5 4 M8 1 L3 5 l5 4"/></svg>
+      Drag, scroll or swipe to explore
+    </div>
+  </div>
+
+  <div class="gallery-viewport">
+    <div class="gallery" id="gallery">
+      <!-- strain cards injected below (static markup for no-JS) -->
+
+      <article class="strain" data-cursor>
+        <div class="strain-card">
+          <div class="strain-top"><span>N° 001</span><span class="strain-tag sig">Signature</span></div>
+          <div class="strain-art">
+            <div class="ghost"><img src="assets/kush-mark.png" alt=""></div>
+            <svg viewBox="0 0 120 120" class="bud" data-seed="1" aria-label="KushCo OG"></svg>
+          </div>
+          <h2 class="strain-name">KushCo&nbsp;OG</h2>
+          <div class="strain-type"><span class="dot indica"></span>Indica · The Flagship</div>
+          <div class="strain-meta">
+            <div><div class="k">THC</div><div class="v">27%</div></div>
+            <div><div class="k">Cure</div><div class="v">6 wk</div></div>
+            <div><div class="k">Class</div><div class="v">A+</div></div>
+          </div>
+          <p class="strain-nose"><b>Nose —</b> Pine · Gas · Earth. The award-winner that started it all: a deep, loud OG with a heavy, grounding finish.</p>
+        </div>
+      </article>
+
+      <article class="strain" data-cursor>
+        <div class="strain-card">
+          <div class="strain-top"><span>N° 002</span><span class="strain-tag sig">Signature</span></div>
+          <div class="strain-art">
+            <div class="ghost"><img src="assets/kush-mark.png" alt=""></div>
+            <svg viewBox="0 0 120 120" class="bud" data-seed="2" aria-label="Sour Power OG"></svg>
+          </div>
+          <h2 class="strain-name">Sour&nbsp;Power&nbsp;OG</h2>
+          <div class="strain-type"><span class="dot hybrid"></span>Hybrid · Loud</div>
+          <div class="strain-meta">
+            <div><div class="k">THC</div><div class="v">25%</div></div>
+            <div><div class="k">Cure</div><div class="v">5 wk</div></div>
+            <div><div class="k">Class</div><div class="v">A+</div></div>
+          </div>
+          <p class="strain-nose"><b>Nose —</b> Sour · Diesel · Lemon. Bright citrus over a diesel backbone — sharp, energetic and unmistakably sour.</p>
+        </div>
+      </article>
+
+      <article class="strain" data-cursor>
+        <div class="strain-card">
+          <div class="strain-top"><span>N° 003</span><span class="strain-tag">Rotation</span></div>
+          <div class="strain-art">
+            <div class="ghost"><img src="assets/kush-mark.png" alt=""></div>
+            <svg viewBox="0 0 120 120" class="bud" data-seed="3" aria-label="Iceberg Slim"></svg>
+          </div>
+          <h2 class="strain-name">Iceberg&nbsp;Slim</h2>
+          <div class="strain-type"><span class="dot hybrid"></span>Hybrid · Hot Rod × Sugar Daddy</div>
+          <div class="strain-meta">
+            <div><div class="k">THC</div><div class="v">26%</div></div>
+            <div><div class="k">Cure</div><div class="v">5 wk</div></div>
+            <div><div class="k">Class</div><div class="v">A</div></div>
+          </div>
+          <p class="strain-nose"><b>Nose —</b> Spicy Diesel · Sweet Citrus. Hot Rod's spicy diesel married to Sugar Daddy's sweet citrus — smooth, cold and clean.</p>
+        </div>
+      </article>
+
+      <article class="strain" data-cursor>
+        <div class="strain-card">
+          <div class="strain-top"><span>N° 004</span><span class="strain-tag">Rotation</span></div>
+          <div class="strain-art">
+            <div class="ghost"><img src="assets/kush-mark.png" alt=""></div>
+            <svg viewBox="0 0 120 120" class="bud" data-seed="4" aria-label="Sour Sage OG"></svg>
+          </div>
+          <h2 class="strain-name">Sour&nbsp;Sage&nbsp;OG</h2>
+          <div class="strain-type"><span class="dot indica"></span>Indica · Heavy Hitter</div>
+          <div class="strain-meta">
+            <div><div class="k">THC</div><div class="v">28%</div></div>
+            <div><div class="k">Cure</div><div class="v">7 wk</div></div>
+            <div><div class="k">Class</div><div class="v">A+</div></div>
+          </div>
+          <p class="strain-nose"><b>Nose —</b> Sour Tangerine · Musk · Mint. Smokes strong — smokey sour tangerine and fruit that finishes minty, musky and gassed-up.</p>
+        </div>
+      </article>
+
+      <article class="strain" data-cursor>
+        <div class="strain-card">
+          <div class="strain-top"><span>N° 005</span><span class="strain-tag reserve">Reserve</span></div>
+          <div class="strain-art">
+            <div class="ghost"><img src="assets/kush-mark.png" alt=""></div>
+            <svg viewBox="0 0 120 120" class="bud" data-seed="5" aria-label="Valley OG"></svg>
+          </div>
+          <h2 class="strain-name">Valley&nbsp;OG</h2>
+          <div class="strain-type"><span class="dot indica"></span>Indica · House Reserve</div>
+          <div class="strain-meta">
+            <div><div class="k">THC</div><div class="v">29%</div></div>
+            <div><div class="k">Cure</div><div class="v">8 wk</div></div>
+            <div><div class="k">Class</div><div class="v">AAA</div></div>
+          </div>
+          <p class="strain-nose"><b>Nose —</b> Kush · Lemon · Black Pepper. Our SFV house cut — extended cure, hand-selected jars, released in limited numbers.</p>
+        </div>
+      </article>
+
+      <article class="strain" data-cursor>
+        <div class="strain-card">
+          <div class="strain-top"><span>N° 006</span><span class="strain-tag reserve">Reserve</span></div>
+          <div class="strain-art">
+            <div class="ghost"><img src="assets/kush-mark.png" alt=""></div>
+            <svg viewBox="0 0 120 120" class="bud" data-seed="6" aria-label="Triple Chevron"></svg>
+          </div>
+          <h2 class="strain-name">Triple&nbsp;Chevron</h2>
+          <div class="strain-type"><span class="dot hybrid"></span>Hybrid · Exclusive</div>
+          <div class="strain-meta">
+            <div><div class="k">THC</div><div class="v">30%</div></div>
+            <div><div class="k">Cure</div><div class="v">8 wk</div></div>
+            <div><div class="k">Class</div><div class="v">AAA</div></div>
+          </div>
+          <p class="strain-nose"><b>Nose —</b> Gas · Cocoa · Citrus Rind. The house exclusive — our loudest, densest, most trichome-heavy run. When it drops, it drops.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <div class="gallery-foot">
+    <div class="gal-progress"><i id="galBar"></i></div>
+    <div class="gal-count" id="galCount">01 / 06</div>
+    <div class="gal-ctrl">
+      <button class="gal-btn" id="galPrev" aria-label="Previous" data-cursor><svg viewBox="0 0 18 18"><path d="M11 3 L5 9 L11 15"/></svg></button>
+      <button class="gal-btn" id="galNext" aria-label="Next" data-cursor><svg viewBox="0 0 18 18"><path d="M7 3 L13 9 L7 15"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STATS ===================== -->
+<section class="stats" id="stats">
+  <div class="stat-grid">
+    <div class="stat"><div class="num" data-count="12" data-suf="+">0</div><div class="lab">Years in the Valley</div></div>
+    <div class="stat"><div class="num" data-count="6" data-suf="">0</div><div class="lab">Cultivars in Rotation</div></div>
+    <div class="stat"><div class="num" data-count="100" data-suf="%">0</div><div class="lab">Hand-Trimmed</div></div>
+    <div class="stat"><div class="num" data-count="30" data-suf="%">0</div><div class="lab">Top Shelf THC</div></div>
+  </div>
+</section>
+
+<!-- ===================== FIND / DELIVERY ===================== -->
+<section class="find" id="find">
+  <div class="wrap">
+    <div class="find-grid">
+      <div class="find-copy reveal">
+        <div class="sec-index" style="margin-bottom:26px">04 — Find Us</div>
+        <h2>Delivered across <span class="og">LA County</span></h2>
+        <p>Order Kush Company for delivery, or pick it up at partner shops across the San Fernando Valley and greater Los Angeles. Fresh jars, real OG, no runaround.</p>
+        <div class="find-list">
+          <a class="row" href="#drop" data-cursor>
+            <div><div class="name">Delivery</div><div class="meta">LA County · Same-day windows</div></div>
+            <svg class="arrow" viewBox="0 0 22 22"><path d="M5 11 h12 M11 5 l6 6 l-6 6"/></svg>
+          </a>
+          <a class="row" href="#drop" data-cursor>
+            <div><div class="name">Partner Shops</div><div class="meta">San Fernando Valley · Storefront</div></div>
+            <svg class="arrow" viewBox="0 0 22 22"><path d="M5 11 h12 M11 5 l6 6 l-6 6"/></svg>
+          </a>
+          <a class="row" href="#drop" data-cursor>
+            <div><div class="name">On Weedmaps</div><div class="meta">Menus · Deals · Reviews</div></div>
+            <svg class="arrow" viewBox="0 0 22 22"><path d="M5 11 h12 M11 5 l6 6 l-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="find-map reveal" data-delay="1" aria-hidden="true">
+        <svg viewBox="0 0 300 315" preserveAspectRatio="xMidYMid meet">
+          <g class="region" opacity=".9">
+            <path d="M40 90 L120 55 L200 70 L255 110 L250 190 L200 250 L120 260 L60 210 L45 150 Z"/>
+            <path d="M120 55 L130 130 L200 145 M130 130 L60 155 M130 130 L150 220" opacity=".5"/>
+          </g>
+          <circle class="glow" cx="150" cy="150" r="6" fill="none" stroke="#1f7a45" stroke-width="1.5"/>
+          <circle class="pin" cx="150" cy="150" r="7"/>
+          <g fill="#0c0c0d">
+            <circle cx="95" cy="110" r="3"/><circle cx="205" cy="120" r="3"/>
+            <circle cx="120" cy="205" r="3"/><circle cx="195" cy="200" r="3"/>
+          </g>
+        </svg>
+        <div class="label">Home Base<b>The SFV</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA / DROP ===================== -->
+<section class="cta" id="drop">
+  <svg class="big-chev" viewBox="0 0 500 500" aria-hidden="true"><path d="M260 40 L60 250 L260 460 L320 460 L120 250 L320 40 Z M400 40 L200 250 L400 460 L460 460 L260 250 L460 40 Z"/></svg>
+  <div class="wrap">
+    <h2>Join the <span class="outline">drop</span></h2>
+    <p>New runs sell fast. Get the first word on fresh flower, restocks and where to find Kush Company near you.</p>
+    <form class="cta-form" id="dropForm" novalidate>
+      <input type="email" placeholder="your@email.com" aria-label="Email address" required />
+      <button class="btn" type="submit" data-cursor><span>Notify Me</span></button>
+    </form>
+    <div class="cta-note" id="dropNote">No spam · You must be 21+ to subscribe</div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="foot-wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="assets/kush-logo.png" alt="Kush Company" />
+        <p>Award-winning cultivation out of the San Fernando Valley. Top-shelf OG, hand-trimmed and slow-cured. Also known as Smoke Kush Co.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Explore</h5>
+        <a href="#story" data-cursor>Story</a>
+        <a href="#process" data-cursor>Process</a>
+        <a href="#collection" data-cursor>The Flower</a>
+        <a href="#find" data-cursor>Find Us</a>
+      </div>
+      <div class="foot-col">
+        <h5>Connect</h5>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" data-cursor>Instagram</a>
+        <a href="https://weedmaps.com/brands/kush-company" target="_blank" rel="noopener" data-cursor>Weedmaps</a>
+        <a href="#drop" data-cursor>The Drop</a>
+        <a href="mailto:info@smokekushco.com" data-cursor>Contact</a>
+      </div>
+      <div class="foot-col">
+        <h5>Legal</h5>
+        <a href="terms.html" data-cursor>Terms of Use</a>
+        <a href="legal.html" data-cursor>Privacy &amp; Legal</a>
+        <a href="cookies.html" data-cursor>Cookies</a>
+        <a href="accessibility.html" data-cursor>Accessibility</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Kush Company · Smoke Kush Co. All rights reserved.</span>
+      <span class="disc">For use only by adults 21 and older. Keep out of reach of children and pets. Please consume responsibly and in accordance with your local laws. Licensed California cannabis.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   KUSH COMPANY — interactions
+   ============================================================ */
+(function(){
+  "use strict";
+  var reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var isDesktop = window.matchMedia('(min-width:901px)').matches;
+
+  /* ---------- Age gate ---------- */
+  var gate = document.getElementById('ageGate');
+  function verified(){try{return localStorage.getItem('kc-age-verified')==='yes'}catch(e){return false}}
+  if(gate){
+    if(verified()){ gate.classList.add('hidden'); document.documentElement.classList.add('age-ok'); }
+    var yes=document.getElementById('ageYes'), no=document.getElementById('ageNo'), back=document.getElementById('ageBack');
+    yes && yes.addEventListener('click',function(){
+      try{localStorage.setItem('kc-age-verified','yes')}catch(e){}
+      gate.classList.add('hidden');
+      setTimeout(function(){gate.style.display='none'},650);
+    });
+    no && no.addEventListener('click',function(){
+      gate.querySelector('.age-ask').style.display='none';
+      gate.querySelector('.age-deny').style.display='block';
+    });
+    back && back.addEventListener('click',function(){
+      gate.querySelector('.age-deny').style.display='none';
+      gate.querySelector('.age-ask').style.display='block';
+    });
+  }
+
+  /* ---------- Loader ---------- */
+  window.addEventListener('load',function(){
+    setTimeout(function(){var l=document.getElementById('loader'); if(l) l.classList.add('done');},1300);
+  });
+
+  /* ---------- Year ---------- */
+  var yEl=document.getElementById('year'); if(yEl){ try{yEl.textContent=new Date().getFullYear();}catch(e){} }
+
+  /* ---------- Custom cursor ---------- */
+  var cursor=document.getElementById('cursor'), dot=document.getElementById('cursorDot');
+  if(!reduce && isDesktop && cursor && dot){
+    var cx=innerWidth/2, cy=innerHeight/2, tx=cx, ty=cy;
+    addEventListener('mousemove',function(e){
+      tx=e.clientX; ty=e.clientY;
+      dot.style.transform='translate('+tx+'px,'+ty+'px) translate(-50%,-50%)';
+    });
+    (function loop(){ cx+=(tx-cx)*.2; cy+=(ty-cy)*.2;
+      cursor.style.transform='translate('+cx+'px,'+cy+'px) translate(-50%,-50%)';
+      requestAnimationFrame(loop);
+    })();
+    document.addEventListener('mouseover',function(e){
+      if(e.target.closest('[data-cursor],a,button,input')) cursor.classList.add('grow');
+    });
+    document.addEventListener('mouseout',function(e){
+      if(e.target.closest('[data-cursor],a,button,input')) cursor.classList.remove('grow');
+    });
+    document.addEventListener('mouseleave',function(){cursor.classList.add('hide');});
+    document.addEventListener('mouseenter',function(){cursor.classList.remove('hide');});
+  }
+
+  /* ---------- Nav scroll + mobile menu ---------- */
+  var nav=document.getElementById('nav');
+  addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>36);},{passive:true});
+  var burger=document.getElementById('burger'), navLinks=document.getElementById('navLinks');
+  function closeMenu(){nav.classList.remove('menu-open');navLinks.classList.remove('open');burger.setAttribute('aria-expanded','false');document.body.style.overflow='';}
+  if(burger){
+    burger.addEventListener('click',function(){
+      var open=navLinks.classList.toggle('open');
+      nav.classList.toggle('menu-open',open);
+      burger.setAttribute('aria-expanded',String(open));
+      document.body.style.overflow=open?'hidden':'';
+    });
+    navLinks.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu);});
+  }
+
+  /* ---------- Hero spotlight ---------- */
+  var hero=document.querySelector('.hero'), spot=document.getElementById('spotlight');
+  if(hero && spot && !reduce){
+    hero.addEventListener('mousemove',function(e){
+      var r=hero.getBoundingClientRect();
+      spot.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+      spot.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+    });
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  var io=new IntersectionObserver(function(ents){
+    ents.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  },{threshold:.16});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+  /* ---------- Manifesto word light-up ---------- */
+  var man=document.getElementById('manifesto');
+  if(man){
+    var kids=[].slice.call(man.childNodes);
+    man.innerHTML='';
+    kids.forEach(function(n){
+      if(n.nodeType===3){
+        n.textContent.split(/(\s+)/).forEach(function(t){
+          if(t.trim()===''){ man.appendChild(document.createTextNode(t)); }
+          else{ var s=document.createElement('span'); s.className='w'; s.textContent=t; man.appendChild(s); }
+        });
+      } else { n.classList.add('w'); man.appendChild(n); }
+    });
+    var words=[].slice.call(man.querySelectorAll('.w'));
+    var onScroll=function(){
+      var r=man.getBoundingClientRect();
+      var start=innerHeight*.86, end=innerHeight*.34;
+      var prog=Math.min(1,Math.max(0,(start-r.top)/(start-end+r.height*.4)));
+      var upto=Math.floor(prog*words.length);
+      words.forEach(function(w,i){w.classList.toggle('lit',i<upto);});
+    };
+    addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  }
+
+  /* ---------- Generative bud SVGs ---------- */
+  // deterministic pseudo-random per seed (no Math.random / Date)
+  function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  document.querySelectorAll('svg.bud').forEach(function(svg){
+    var seed=parseInt(svg.getAttribute('data-seed'),10)||1;
+    var rnd=mulberry(seed*97+13);
+    var cxx=60, cyy=64, ns='http://www.w3.org/2000/svg';
+    // central stem
+    function line(x1,y1,x2,y2,w){var l=document.createElementNS(ns,'line');
+      l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);
+      l.setAttribute('stroke','#0c0c0d');l.setAttribute('stroke-width',w||2);l.setAttribute('stroke-linecap','round');svg.appendChild(l);return l;}
+    // a calyx/leaf shape as a rounded teardrop path
+    function leaf(x,y,len,ang,wobble){
+      var rad=ang*Math.PI/180;
+      var tx=x+Math.cos(rad)*len, ty=y+Math.sin(rad)*len;
+      var nx=Math.cos(rad+Math.PI/2), ny=Math.sin(rad+Math.PI/2);
+      var wd=len*(0.34+wobble*0.16);
+      var mx=x+Math.cos(rad)*len*0.5, my=y+Math.sin(rad)*len*0.5;
+      var p=document.createElementNS(ns,'path');
+      p.setAttribute('d','M'+x+' '+y+
+        ' Q'+(mx+nx*wd)+' '+(my+ny*wd)+' '+tx+' '+ty+
+        ' Q'+(mx-nx*wd)+' '+(my-ny*wd)+' '+x+' '+y+' Z');
+      p.setAttribute('fill', wobble>0.5?'#0c0c0d':'none');
+      p.setAttribute('stroke','#0c0c0d'); p.setAttribute('stroke-width',1.6);
+      p.setAttribute('stroke-linejoin','round');
+      p.setAttribute('opacity', wobble>0.5?0.92:0.9);
+      svg.appendChild(p);
+    }
+    line(cxx,cyy+42,cxx,cyy-6,2.4);
+    // stack of calyx clusters up the cola
+    var tiers=5;
+    for(var t=0;t<tiers;t++){
+      var yy=cyy+34-t*13;
+      var count=2+Math.round(rnd()*2);
+      var baseLen=26-t*3;
+      for(var s=-1;s<=1;s+=2){
+        for(var k=0;k<count;k++){
+          var ang=(s>0?-90:-90)+s*(18+k*16+rnd()*8);
+          var len=baseLen*(0.7+rnd()*0.5);
+          leaf(cxx, yy, len, ang, rnd());
+        }
+      }
+      // center small calyx
+      leaf(cxx, yy-4, baseLen*0.7*(0.7+rnd()*0.4), -90+(rnd()*10-5), rnd()>0.5?0.7:0.3);
+    }
+    // crown tip
+    leaf(cxx, cyy-14, 20, -90, 0.8);
+    // a couple of pistil hairs
+    for(var h=0;h<3;h++){
+      var hx=cxx+(rnd()*24-12), hy=cyy-6-rnd()*30;
+      var hl=line(hx,hy,hx+(rnd()*8-4),hy-8-rnd()*6,1);
+      hl.setAttribute('opacity',0.6);
+    }
+    // two fan leaves at the base
+    leaf(cxx-3, cyy+34, 30, 205, 0.2);
+    leaf(cxx+3, cyy+34, 30, -25, 0.2);
+  });
+
+  /* ---------- 3D coverflow gallery ---------- */
+  var gallery=document.getElementById('gallery');
+  var cards=[].slice.call(document.querySelectorAll('.strain'));
+  var galBar=document.getElementById('galBar'), galCount=document.getElementById('galCount');
+  function updateGallery(){
+    var vpCenter=gallery.scrollLeft+gallery.clientWidth/2;
+    var nearest=0, nd=1e9;
+    cards.forEach(function(card,i){
+      var c=card.offsetLeft+card.offsetWidth/2;
+      var dist=(c-vpCenter)/gallery.clientWidth; // -1..1 range roughly
+      var cl=Math.max(-1.4,Math.min(1.4,dist));
+      if(!reduce){
+        var rot=cl*-24, sc=1-Math.min(Math.abs(cl)*0.14,0.26), tz=-Math.abs(cl)*160;
+        var inner=card.querySelector('.strain-card');
+        card.style.transform='rotateY('+rot+'deg) scale('+sc+') translateZ('+tz+'px)';
+        card.style.zIndex=String(100-Math.round(Math.abs(cl)*50));
+        if(inner) inner.style.boxShadow=(14-cl*10)+'px 16px 0 rgba(12,12,13,'+(0.9-Math.abs(cl)*0.4)+')';
+        card.style.opacity=String(1-Math.min(Math.abs(cl)*0.35,0.5));
+      }
+      if(Math.abs(dist)<nd){nd=Math.abs(dist);nearest=i;}
+    });
+    // progress
+    var max=gallery.scrollWidth-gallery.clientWidth;
+    var p=max>0?gallery.scrollLeft/max:0;
+    if(galBar){galBar.style.left=(p*80)+'%';}
+    if(galCount){galCount.textContent=('0'+(nearest+1)).slice(-2)+' / 0'+cards.length;}
+  }
+  if(gallery){
+    var raf=null;
+    gallery.addEventListener('scroll',function(){
+      if(raf) return; raf=requestAnimationFrame(function(){updateGallery();raf=null;});
+    },{passive:true});
+    // arrows
+    function scrollToCard(i){
+      i=Math.max(0,Math.min(cards.length-1,i));
+      var card=cards[i];
+      var target=card.offsetLeft+card.offsetWidth/2-gallery.clientWidth/2;
+      gallery.scrollTo({left:target,behavior:'smooth'});
+    }
+    function currentIndex(){
+      var vpCenter=gallery.scrollLeft+gallery.clientWidth/2, n=0,nd=1e9;
+      cards.forEach(function(c,i){var cc=c.offsetLeft+c.offsetWidth/2;var d=Math.abs(cc-vpCenter);if(d<nd){nd=d;n=i;}});
+      return n;
+    }
+    document.getElementById('galNext').addEventListener('click',function(){scrollToCard(currentIndex()+1);});
+    document.getElementById('galPrev').addEventListener('click',function(){scrollToCard(currentIndex()-1);});
+    // drag to scroll (desktop)
+    var down=false, startX=0, startL=0, moved=false;
+    gallery.addEventListener('pointerdown',function(e){
+      if(e.pointerType==='mouse'){down=true;startX=e.clientX;startL=gallery.scrollLeft;moved=false;gallery.style.scrollSnapType='none';}
+    });
+    addEventListener('pointermove',function(e){
+      if(!down)return; var dx=e.clientX-startX; if(Math.abs(dx)>4)moved=true;
+      gallery.scrollLeft=startL-dx;
+    });
+    addEventListener('pointerup',function(){
+      if(!down)return; down=false; gallery.style.scrollSnapType='x mandatory';
+      if(moved) scrollToCard(currentIndex());
+    });
+    // init after layout/fonts (left-anchored; user scrolls/swipes from the first card)
+    setTimeout(updateGallery,60);
+    addEventListener('resize',updateGallery);
+    window.addEventListener('load',function(){setTimeout(updateGallery,80);});
+  }
+
+  /* ---------- Counters ---------- */
+  var counters=document.querySelectorAll('[data-count]');
+  var cObs=new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var el=en.target, end=+el.dataset.count, suf=el.dataset.suf||'';
+      var t0=null, dur=1500;
+      function step(ts){ if(!t0)t0=ts; var p=Math.min(1,(ts-t0)/dur);
+        var val=Math.round((1-Math.pow(1-p,3))*end);
+        el.innerHTML=val+(suf?'<span class="suf">'+suf+'</span>':'');
+        if(p<1)requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step); cObs.unobserve(el);
+    });
+  },{threshold:.5});
+  counters.forEach(function(c){cObs.observe(c);});
+
+  /* ---------- Magnetic buttons ---------- */
+  if(!reduce && isDesktop){
+    document.querySelectorAll('.btn,.nav-cta,.gal-btn').forEach(function(b){
+      b.addEventListener('mousemove',function(e){
+        var r=b.getBoundingClientRect();
+        b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.2)+'px,'+((e.clientY-r.top-r.height/2)*.3)+'px)';
+      });
+      b.addEventListener('mouseleave',function(){b.style.transform='';});
+    });
+  }
+
+  /* ---------- Drop form ---------- */
+  var form=document.getElementById('dropForm'), note=document.getElementById('dropNote');
+  if(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var email=form.querySelector('input').value.trim();
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+        note.textContent='Enter a valid email to join the drop.'; return;
+      }
+      form.innerHTML='<div style="font-family:var(--display);font-weight:800;font-size:20px;color:var(--paper);text-transform:uppercase;letter-spacing:-.01em">You\'re on the list. ✓</div>';
+      note.textContent='We\'ll hit you when the next run drops.';
+    });
+  }
+})();
+</script>
+</body>
+</html>
